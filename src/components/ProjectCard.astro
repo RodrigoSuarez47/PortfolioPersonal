@@ -11,8 +11,8 @@ interface Props { project: Project; locale: Locale }
 const { project, locale } = Astro.props
 const t = getCopy(locale)
 const { images } = project
-const statusIcon = project.status === "En construcción" || project.status === "In development" ? "construction" : "production"
-const labels = { problem: "Problema", role: "Mi rol", decisions: "Decisiones técnicas", result: "Resultado" } as const
+const statusIcon = project.statusKind === "development" ? "construction" : "production"
+const labels = { problem: "Problema", role: "Mi aporte", decisions: "Decisiones técnicas", result: "Resultado" } as const
 ---
 <article id={project.slug} class="project-card" data-featured={project.featured || undefined} aria-labelledby={"project-" + project.id}>
   <div class="project-media border-b bg-muted/40 p-4">
@@ -30,7 +30,7 @@ const labels = { problem: "Problema", role: "Mi rol", decisions: "Decisiones té
     {project.collaborator && <p class="text-sm text-muted-foreground">{locale === "es" ? "Colaboro con " : "Collaboration with "}<a class="font-medium underline underline-offset-4 hover:text-primary" href={project.collaborator.url} target="_blank" rel="noopener noreferrer">{project.collaborator.name}<Icon name="external" class="ml-1 inline h-3.5 w-3.5" /></a></p>}
     <dl class="project-summary grid gap-4 text-sm leading-relaxed" data-project-summary>
       {(["problem", "role", "result"] as const).map(key => <div class:list={{ "project-outcome rounded-xl border border-primary/20 bg-primary/5 p-5": key === "result" && !project.delivery }}>
-        <dt class="font-semibold">{key === "role" ? (locale === "en" ? "My contribution" : "Mi aporte") : t(labels[key])}</dt>
+        <dt class="font-semibold">{t(labels[key])}</dt>
         <dd class="mt-2 max-w-prose text-base leading-relaxed text-muted-foreground">{project.caseStudy[key]}</dd>
       </div>)}
     </dl>

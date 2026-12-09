@@ -21,12 +21,12 @@ export interface Project {
   collaborator?: { name: string; url: string }
   cover?: { eyebrow: string; subtitle: string; logo?: string }
   delivery?: { title: string; description: string; cta: string }
-  summary: Pick<CaseStudy, "problem" | "role" | "result">
   caseStudy: CaseStudy
   id: ProjectId
   slug: string
   title: string
   status: string
+  statusKind: "production" | "development"
   description: string
   images: ProjectImage[]
   technologies: string[]
@@ -38,12 +38,13 @@ export interface Project {
 
 
 export type ProjectId = 1 | 2 | 3 | 4 | 5 | 6
-type ProjectCore = Pick<Project, "id" | "slug" | "technologies" | "demoUrl" | "githubUrl"> & { images: { src: string; captions: Record<Locale, Omit<ProjectImage, "src">> }[] }
+type ProjectCore = Pick<Project, "id" | "slug" | "statusKind" | "technologies" | "demoUrl" | "githubUrl"> & { images: { src: string; captions: Record<Locale, Omit<ProjectImage, "src">> }[] }
 type ProjectCopy = Omit<Project, keyof ProjectCore | "featured">
 
 const projectCore: ProjectCore[] = [
   {
     "id": 1,
+    "statusKind": "production",
     "technologies": [
       "C#",
       "React 19",
@@ -166,6 +167,7 @@ const projectCore: ProjectCore[] = [
   },
   {
     "id": 2,
+    "statusKind": "production",
     "technologies": [
       "Next.js",
       "React 19",
@@ -207,6 +209,7 @@ const projectCore: ProjectCore[] = [
   },
   {
     "id": 3,
+    "statusKind": "production",
     "technologies": [
       "C#",
       ".NET 8",
@@ -345,6 +348,7 @@ const projectCore: ProjectCore[] = [
   },
   {
     "id": 4,
+    "statusKind": "production",
     "technologies": [
       "Astro",
       "TypeScript",
@@ -370,6 +374,7 @@ const projectCore: ProjectCore[] = [
   },
   {
     "id": 5,
+    "statusKind": "development",
     "slug": "ratio-espina",
     "technologies": [
       "WPF",
@@ -386,6 +391,7 @@ const projectCore: ProjectCore[] = [
   },
   {
     "id": 6,
+    "statusKind": "development",
     "slug": "pimpollo",
     "technologies": [
       "Astro",
@@ -450,11 +456,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Inventario y catálogo actualizados; aproximadamente 15 minutos ahorrados por pedido, según estimación del cliente.",
         "evidence": "Stack contrastado con los manifiestos de dependencias y el código de los repositorios del backoffice y la API. El ahorro de aproximadamente 15 minutos por pedido es una estimación del cliente para el flujo integrado del catálogo y el sistema de gestión; no corresponde a dos ahorros independientes."
       },
-      "summary": {
-        "problem": "Los pedidos se registraban en papel y la empresa no contaba con información confiable sobre su stock real, sus ventas ni sus márgenes de beneficio. Esta falta de visibilidad dificultaba la planificación de compras a proveedores y aumentaba la incertidumbre sobre qué productos reponer y en qué cantidades.",
-        "role": "Relevé los requerimientos del negocio y desarrollé el sistema de gestión desde cero. Me encargué de su despliegue y continúo con el mantenimiento, abarcando tanto la API como la interfaz y su integración con la web de clientes.",
-        "result": "El sistema mantiene el inventario actualizado y permite registrar cada pedido con un ahorro estimado por el cliente de aproximadamente 15 minutos. Reúne KPIs de ventas mensuales, rankings de artículos más y menos vendidos, márgenes de beneficio y estimaciones de ventas del mes. Las alertas de vencimiento y la información de stock ayudan a prevenir pérdidas de mercadería y compras excesivas. Además, mantiene actualizado en tiempo real el catálogo de artículos que consultan los clientes en la web."
-      }
     },
     "2": {
       "title": "Web de Clientes para Mayorista Javier (PWA)",
@@ -485,11 +486,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Del catálogo al pedido por WhatsApp, con carga y PDF listos en menos de 10 segundos.",
         "evidence": "Integración y stack contrastados con los repositorios. El tiempo de menos de 10 segundos para registrar el pedido y generar el PDF fue confirmado por Rodrigo. El ahorro aproximado de 15 minutos por pedido es una estimación del cliente para el flujo integrado, no un ahorro adicional."
       },
-      "summary": {
-        "problem": "La empresa no contaba con un catálogo para sus clientes donde pudieran consultar los artículos disponibles y sus precios.",
-        "role": "Desarrollé la PWA y su integración con el sistema de gestión para mostrar información actualizada en tiempo real. Implementé el catálogo y el armado de pedidos, además de la sección de contacto, cómo llegar, cómo comprar y preguntas frecuentes.",
-        "result": "Los clientes pueden consultar el catálogo de productos, armar su pedido y enviarlo por WhatsApp. La empresa recibe un mensaje listo para copiar y pegar en su sistema, registrar el pedido y generar la orden en PDF para imprimir. El ahorro estimado por el cliente de aproximadamente 15 minutos por pedido corresponde a este flujo integrado; no es un ahorro adicional al del sistema de gestión. La web también reúne las vías de contacto, la ubicación del local y una guía para coordinar el retiro o la entrega."
-      }
     },
     "3": {
       "title": "Gestor de Salas de Reunión — Jaume & Sere",
@@ -514,11 +510,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Fin de las reservas que bloqueaban salas incorrectamente",
         "evidence": "Resultado informado por la organización."
       },
-      "summary": {
-        "problem": "Agenda en papel, reservas incorrectas y avisos que no llegaban a todos.",
-        "role": "Análisis y desarrollo en equipo como proyecto final de carrera.",
-        "result": "Se eliminaron las reservas incorrectas y se centralizaron los avisos."
-      }
     },
     "4": {
       "title": "FyV Traslados",
@@ -539,11 +530,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Servicios y proceso en un solo lugar",
         "evidence": "Resultado: sitio web publicado con servicios, proceso y contacto centralizados."
       },
-      "summary": {
-        "problem": "Servicios y proceso de contratación sin un lugar único de consulta.",
-        "role": "Diseño y desarrollo de la web comercial.",
-        "result": "Web publicada con servicios, proceso y contacto por WhatsApp."
-      }
     },
     "5": {
       "title": "Ratio · Gestión de obras para empresa Espina",
@@ -596,11 +582,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Planificación de tiempos y costos implementada; accesos y auditoría reforzados e interfaz unificada.",
         "evidence": "Contribuciones contrastadas con los commits de Rodrigo y el código local del cliente y la API, incluidas las ramas Gantt y detalles-ui. Uso del diagrama de Gantt confirmado por Rodrigo. Parametrización empresarial prevista, aún no implementada. Sin métricas de impacto cuantificadas."
       },
-      "summary": {
-        "problem": "Espina necesitaba una solución de gestión de obras ajustada a la realidad uruguaya, incluidas las leyes sociales. Cada departamento trabajaba con varias planillas Excel difíciles de utilizar y entender, que no facilitaban el trabajo conjunto. El desafío incluye reducir la fragmentación de información, la doble carga y las diferencias entre versiones.",
-        "role": "Colaborador Full Stack junto al Ing. Luis Terzano. Implementé el módulo de diagrama de Gantt completo: lógica de planificación, API e interfaz WPF. También desarrollé funcionalidades de auditoría y logs, mejoras de seguridad y permisos, importación y exportación Excel e instaladores con Inno Setup. Modernicé pantallas, navegación, estilos Fluent, iconos, identidad visual y componentes reutilizables.",
-        "result": "Módulo de diagrama de Gantt completo y en uso para planificar los tiempos de obra y consultar recursos y costos previstos, tanto mensuales como acumulados. Permite identificar rubros sin programar, visualizar la cobertura del presupuesto planificado y exportar la información a Excel o imprimirla en papel y PDF. Además, se reforzaron los permisos y la auditoría entre el cliente y la API, y se unificó la experiencia visual del sistema."
-      },
       "collaborator": {
         "name": "Ing. Luis Terzano",
         "url": "https://github.com/jterzano"
@@ -635,11 +616,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Landing publicada · Panel y API operativos · Catálogo público en desarrollo, sin pagos online.",
         "evidence": "Contrastado con PimPollo: web/src/pages/index.astro publica la landing y web/src/pages/_home.astro contiene un catálogo preliminar. admin/ y api/ gestionan datos del negocio, y GitHub Actions ejecuta pruebas de PostgreSQL, navegador, rendimiento y navegación. Las métricas de CI no se presentan como garantía universal en producción."
       },
-      "summary": {
-        "problem": "Unificar información comercial, contacto, futuro catálogo y gestión del negocio desde el celular.",
-        "role": "Full Stack: web Astro, panel React, API .NET 10 y PostgreSQL.",
-        "result": "Landing y contacto publicados; panel y API operativos. Catálogo y armado de pedidos aún en construcción."
-      }
     }
   },
   "en": {
@@ -669,11 +645,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Up-to-date inventory and catalog; approximately 15 minutes saved per order, based on the client’s estimate.",
         "evidence": "Technology stack checked against dependency manifests and code in the backoffice and API repositories. The approximately 15 minutes saved per order is a client estimate for the integrated catalog and management system workflow, not two separate savings."
       },
-      "summary": {
-        "problem": "Orders were recorded on paper, and the business lacked reliable information about its actual stock levels, sales and profit margins. This limited visibility made supplier purchasing difficult to plan and left uncertainty about which products to reorder and in what quantities.",
-        "role": "Gathered and analyzed the business requirements and built the management system from the ground up. Handled deployment and continue to maintain the system, including its API, frontend and integration with the customer-facing website.",
-        "result": "The system keeps inventory up to date and saves approximately 15 minutes per order entered, according to the client’s estimate. It brings together monthly sales KPIs, best- and lowest-selling product rankings, profit margins and estimated sales for the month. Expiry alerts and stock information help prevent product losses and overbuying. It also keeps the product catalog on the customer-facing website up to date in real time."
-      }
     },
     "2": {
       "title": "Mayorista Javier Customer Catalog (PWA)",
@@ -704,11 +675,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "From catalog to WhatsApp order, with order entry and PDF generation in under 10 seconds.",
         "evidence": "Integration and technology stack checked against the repositories. Rodrigo confirmed that entering the order and generating the PDF takes under 10 seconds. The approximately 15 minutes saved per order is a client estimate for the integrated workflow, not an additional saving."
       },
-      "summary": {
-        "problem": "The business did not have a customer-facing catalog where customers could browse available products and prices.",
-        "role": "Built the PWA and integrated it with the business management system to display information updated in real time. Implemented the catalog and order preparation flow, along with contact information, directions, a buying guide and FAQs.",
-        "result": "Customers can browse the product catalog, prepare an order and send it through WhatsApp. The business receives a message ready to copy and paste into its system to record the order and generate a print-ready PDF. The client’s estimate of approximately 15 minutes saved per order applies to this integrated workflow; it is not an additional saving beyond the management system. The website also brings together contact options, the store location and guidance on arranging collection or delivery."
-      }
     },
     "3": {
       "title": "Meeting Room Booking — Jaume & Sere",
@@ -733,11 +699,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "No more bookings incorrectly blocking rooms",
         "evidence": "Outcome reported by the organization."
       },
-      "summary": {
-        "problem": "Paper bookings, incorrectly blocked rooms and missed meeting updates.",
-        "role": "Requirements analysis and team development for the final-year project.",
-        "result": "Incorrect bookings eliminated and meeting notifications centralized."
-      }
     },
     "4": {
       "title": "FyV Traslados",
@@ -758,11 +719,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Services and process in one place",
         "evidence": "Delivered: a published website with services, process and contact information in one place."
       },
-      "summary": {
-        "problem": "No single place to explain services and the booking process.",
-        "role": "Designed and developed the business website.",
-        "result": "Published website with services, process and WhatsApp contact."
-      }
     },
     "5": {
       "title": "Ratio · Construction management for Espina",
@@ -815,11 +771,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Implemented scheduling and cost planning; stronger access controls and auditing, with a consistent interface.",
         "evidence": "Contributions checked against Rodrigo's commits and local client/API code, including Gantt and detalles-ui branches. Gantt chart usage confirmed by Rodrigo. Company configuration is planned, not yet implemented. No quantified impact metrics."
       },
-      "summary": {
-        "problem": "Espina needed construction management software adapted to Uruguay’s local context, including construction-sector social contributions (leyes sociales). Departments relied on multiple Excel spreadsheets that were difficult to use and understand and did not support effective collaboration. The challenge also includes reducing fragmented information, repeated data entry and conflicting versions.",
-        "role": "Full Stack contributor working with engineer Luis Terzano. Implemented the complete Gantt chart module, including scheduling logic, the API and the WPF interface. Also developed audit logging, security and permission improvements, Excel import and export, and Inno Setup installers. Modernized screens, navigation, Fluent styling, icons, visual identity and reusable components.",
-        "result": "The complete Gantt chart module is in use for construction scheduling and reviewing resources and planned costs, both monthly and cumulative. It identifies unscheduled work items, shows how much of the budget has been scheduled, and supports Excel export and printing to paper or PDF. Permissions and auditing were strengthened across the client and API, and the interface was made consistent throughout the system."
-      },
       "collaborator": {
         "name": "Ing. Luis Terzano",
         "url": "https://github.com/jterzano"
@@ -854,11 +805,6 @@ const projectCopy: Record<Locale, Record<ProjectId, ProjectCopy>> = {
         "highlight": "Landing page live · Admin and API operational · Public catalog in development, without online payment.",
         "evidence": "Cross-checked against PimPollo: web/src/pages/index.astro serves the landing, web/src/pages/_home.astro contains a preliminary catalog, and admin/ and api/ manage business data. GitHub Actions covers PostgreSQL, browser, performance and navigation checks. CI lab results are not presented as universal production guarantees."
       },
-      "summary": {
-        "problem": "Unify shop information, contact, a future catalog and management in a mobile-first experience.",
-        "role": "Full Stack: Astro website, React admin, .NET 10 API and PostgreSQL.",
-        "result": "Landing and contact published; admin and API operational. Catalog and ordering still under construction."
-      }
     }
   }
 }

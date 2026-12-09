@@ -1,0 +1,8 @@
+﻿# Locked Python dependencies for CI resume PDF tools.
+# Generated from: reportlab==5.1.2 pypdf==7.1.1 pymupdf==1.28.2
+# Install with: python -m pip install --no-deps --requirement scripts/ci-resume-tools/requirements.lock.txt
+charset-normalizer==3.5.3
+pillow==13.0.0
+pymupdf==1.28.2
+pypdf==7.1.1
+reportlab==5.1.2

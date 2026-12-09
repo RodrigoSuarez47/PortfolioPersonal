@@ -4,13 +4,20 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     groups:
       astro:
         patterns: ["astro", "@astrojs/*"]
       tailwind:
         patterns: ["tailwindcss", "@tailwindcss/*"]
+      tooling:
+        patterns: ["@astrojs/check", "typescript"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5

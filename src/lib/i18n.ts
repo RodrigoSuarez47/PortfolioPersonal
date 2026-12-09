@@ -52,6 +52,7 @@ const english = {
   "Caso de estudio": "Case study",
   "Problema": "Challenge",
   "Mi rol": "My role",
+  "Mi aporte": "My contribution",
   "Decisiones técnicas": "Technical decisions",
   "Resultado": "Outcome",
   "Proyectos": "Projects",

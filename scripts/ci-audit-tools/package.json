@@ -1,0 +1,9 @@
+﻿{
+  "name": "portfolio-audit-tools",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.1"
+  }
+}

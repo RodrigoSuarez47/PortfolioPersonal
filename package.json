@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "validate": "pnpm test:content && pnpm check && pnpm build && node scripts/verify-build.mjs && node scripts/audit-source.mjs",
-    "test:content": "node scripts/verify-content.mjs"
+    "test:content": "node scripts/verify-content.mjs && node scripts/verify-utils.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
